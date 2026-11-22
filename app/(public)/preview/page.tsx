@@ -275,7 +275,7 @@ if (exclusiveNewsError) {
 
       
         
-        <section className="relative overflow-hidden border-b border-zinc-900">
+        <section className="relative overflow-visible border-b border-zinc-900">
 <JmiNightSky />
   
 <JmiRain />

@@ -67,6 +67,8 @@ export default function JMIExclusiveNewsAdminPage() {
 
   const [movieId, setMovieId] = useState("");
 
+  const [movieSearch, setMovieSearch] = useState("");
+
   const [articleContent, setArticleContent] =
     useState("");
 
@@ -196,6 +198,22 @@ export default function JMIExclusiveNewsAdminPage() {
     return movie?.title ?? "Unknown Movie";
   }
 
+// --------------------------------------------------
+// FILTER MOVIES FOR RELATED MOVIE SEARCH
+// --------------------------------------------------
+
+const filteredMovies = useMemo(() => {
+  const query = movieSearch.trim().toLowerCase();
+
+  if (!query) return [];
+
+  return movies
+    .filter((movie) =>
+      movie.title.toLowerCase().includes(query)
+    )
+    .slice(0, 20);
+}, [movies, movieSearch]);
+
   // --------------------------------------------------
   // ADD IMAGE
   // --------------------------------------------------
@@ -262,6 +280,7 @@ export default function JMIExclusiveNewsAdminPage() {
     setExcerpt("");
     setThumbnailUrl("");
     setMovieId("");
+    setMovieSearch("");
     setArticleContent("");
     setStatus("draft");
     setArticleImages([]);
@@ -293,6 +312,15 @@ export default function JMIExclusiveNewsAdminPage() {
         ? String(article.movie_id)
         : ""
     );
+
+    setMovieSearch(
+  article.movie_id
+    ? movies.find(
+        (item) => item.id === article.movie_id
+      )?.title ?? ""
+    : ""
+);
+
     setArticleContent(article.article_content);
     setStatus(article.status);
 
@@ -929,38 +957,89 @@ export default function JMIExclusiveNewsAdminPage() {
 
           {/* RELATED MOVIE */}
 
-          <div>
+<div>
 
-            <label className="mb-2 block text-base text-zinc-400">
-              Related Movie
-            </label>
+  <label className="mb-2 block text-base text-zinc-400">
+    Related Movie
+  </label>
 
-            <select
-              value={movieId}
-              onChange={(e) =>
-                setMovieId(
-                  e.target.value
-                )
-              }
-              className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-base text-white"
-            >
+  <input
+    type="text"
+    value={movieSearch}
+    onChange={(e) => {
+      setMovieSearch(e.target.value);
+      setMovieId("");
+    }}
+    placeholder="Search movie by title..."
+    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-base text-white"
+  />
 
-              <option value="">
-                No Related Movie
-              </option>
+  {/* SEARCH RESULTS */}
 
-              {movies.map((movie) => (
-                <option
-                  key={movie.id}
-                  value={movie.id}
-                >
-                  {movie.title}
-                </option>
-              ))}
+  {movieSearch.trim() && !movieId && (
+    <div className="mt-2 max-h-60 overflow-y-auto rounded-lg border border-zinc-700 bg-zinc-900">
 
-            </select>
+      {filteredMovies.length > 0 ? (
+        filteredMovies.map((movie) => (
+          <button
+            key={movie.id}
+            type="button"
+            onClick={() => {
+              setMovieId(String(movie.id));
+              setMovieSearch(movie.title);
+            }}
+            className="block w-full border-b border-zinc-800 px-4 py-3 text-left text-sm text-zinc-200 transition hover:bg-zinc-800 hover:text-yellow-400 last:border-b-0"
+          >
+            {movie.title}
+          </button>
+        ))
+      ) : (
+        <p className="px-4 py-3 text-sm text-zinc-500">
+          No matching movies found.
+        </p>
+      )}
 
-          </div>
+    </div>
+  )}
+
+  {/* SELECTED MOVIE */}
+
+  {movieId && (
+    <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-green-800/50 bg-green-950/20 px-4 py-3">
+
+      <div className="min-w-0">
+        <p className="text-xs text-green-400">
+          Selected Related Movie
+        </p>
+
+        <p className="mt-1 truncate text-sm font-medium text-zinc-200">
+          {movies.find(
+            (movie) => movie.id === Number(movieId)
+          )?.title ?? movieSearch}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => {
+          setMovieId("");
+          setMovieSearch("");
+        }}
+        className="shrink-0 rounded-md bg-red-900/40 px-3 py-2 text-xs text-red-300 hover:bg-red-900/70"
+      >
+        Remove
+      </button>
+
+    </div>
+  )}
+
+  {!movieId && !movieSearch.trim() && (
+    <p className="mt-2 text-xs text-zinc-600">
+      No related movie selected. Start typing to search.
+    </p>
+  )}
+
+</div>
 
           {/* ARTICLE CONTENT */}
 

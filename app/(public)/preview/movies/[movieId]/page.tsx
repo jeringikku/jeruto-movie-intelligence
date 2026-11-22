@@ -187,6 +187,12 @@ const availablePeopleImages = moviePeopleImageRecords.filter((row) => {
   return true;
 });
 
+const displayedPeopleImages = availablePeopleImages.slice(0, 10);
+
+const initiallyVisiblePeopleImages = displayedPeopleImages.slice(0, 5);
+
+const additionalPeopleImages = displayedPeopleImages.slice(5, 10);
+
   // =====================================================
 // MOVIE BUSINESS VERDICTS
 // =====================================================
@@ -625,17 +631,18 @@ const certification = Array.isArray(certificationItem)
     CAST & CREW PROFILE IMAGES
 ================================================= */}
 
-{availablePeopleImages.length > 0 && (
+{displayedPeopleImages.length > 0 && (
   <div className="mt-5">
 
     <p className="mb-3 text-[8px] font-semibold uppercase tracking-[0.22em] text-violet-400">
       Cast & Crew
     </p>
 
+    {/* FIRST 5 IMAGES */}
+
     <div className="flex flex-wrap items-start gap-x-3 gap-y-3">
 
-      {availablePeopleImages.map((row) => {
-
+      {initiallyVisiblePeopleImages.map((row) => {
         const person = Array.isArray(row.people)
           ? row.people[0]
           : row.people;
@@ -651,7 +658,6 @@ const certification = Array.isArray(certificationItem)
             title={person.full_name}
             className="group flex w-12 flex-col items-center gap-1.5"
           >
-
             <img
               src={person.profile_image_url}
               alt={person.full_name}
@@ -662,16 +668,63 @@ const certification = Array.isArray(certificationItem)
             <span className="w-full truncate text-center text-[7px] text-zinc-500 transition-colors group-hover:text-violet-300">
               {person.full_name}
             </span>
-
           </Link>
         );
       })}
 
     </div>
 
+    {/* EXPAND TO SHOW NEXT 5 */}
+
+    {additionalPeopleImages.length > 0 && (
+      <details className="mt-3">
+
+        <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-md border border-violet-900/50 bg-violet-950/20 px-3 py-2 text-[8px] font-medium text-violet-400 transition hover:border-violet-700 hover:text-violet-300">
+          <span>Show {additionalPeopleImages.length} More</span>
+          <span>
+            ↓
+          </span>
+        </summary>
+
+        <div className="mt-3 flex flex-wrap items-start gap-x-3 gap-y-3">
+
+          {additionalPeopleImages.map((row) => {
+            const person = Array.isArray(row.people)
+              ? row.people[0]
+              : row.people;
+
+            if (!person?.profile_image_url) {
+              return null;
+            }
+
+            return (
+              <Link
+                key={row.person_id}
+                href={`/preview/people/${row.person_id}?movieId=${movie.id}`}
+                title={person.full_name}
+                className="group flex w-12 flex-col items-center gap-1.5"
+              >
+                <img
+                  src={person.profile_image_url}
+                  alt={person.full_name}
+                  loading="lazy"
+                  className="h-10 w-10 rounded-full border border-zinc-700 object-cover transition-all duration-300 group-hover:border-violet-400 group-hover:scale-105"
+                />
+
+                <span className="w-full truncate text-center text-[7px] text-zinc-500 transition-colors group-hover:text-violet-300">
+                  {person.full_name}
+                </span>
+              </Link>
+            );
+          })}
+
+        </div>
+
+      </details>
+    )}
+
   </div>
 )}
-
 
                 {/* Synopsis */}
 

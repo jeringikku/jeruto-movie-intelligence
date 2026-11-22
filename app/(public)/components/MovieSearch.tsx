@@ -54,7 +54,7 @@ export default function MovieSearch({
         .order("release_date", {
           ascending: false,
         })
-        .limit(8);
+        .limit(5);
 
       if (error) {
         console.error("Movie autocomplete error:", error);

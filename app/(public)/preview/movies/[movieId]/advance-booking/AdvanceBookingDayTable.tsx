@@ -611,6 +611,103 @@ function CumulativeTable({
 }
 
 /* =========================================================
+   TOP 5 HIGHEST-GROSSING STATES VERTICAL BAR CHART
+========================================================= */
+
+function TopFiveStatesChart({
+  records,
+}: {
+  records: CumulativeRecord[];
+}) {
+  const topFive = records
+    .filter(
+      (record) =>
+        record.name.trim().toLowerCase() !== "rest of india"
+    )
+    .sort((a, b) => b.gross - a.gross)
+    .slice(0, 5);
+
+  const highestGross = topFive[0]?.gross || 0;
+
+  const barColors = [
+    "bg-green-500",
+    "bg-pink-500",
+    "bg-violet-500",
+    "bg-rose-500",
+    "bg-red-500",
+  ];
+
+  return (
+    <section className="mt-7 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-5">
+      <div className="mb-6">
+        <p className="text-[8px] uppercase tracking-[0.18em] text-violet-400">
+          State-wise Performance
+        </p>
+
+        <h3 className="mt-1 text-base font-semibold text-yellow-500">
+          Top 5 Highest-Grossing States
+        </h3>
+
+        <p className="mt-2 text-[10px] leading-5 text-zinc-500">
+          Overall cumulative gross collection across all available
+          JMI Live Tracking days.
+        </p>
+      </div>
+
+      {topFive.length === 0 ? (
+        <div className="py-8 text-center text-[10px] text-zinc-500">
+          No state-wise collection data available.
+        </div>
+      ) : (
+        <div className="grid grid-cols-5 gap-2 sm:gap-4">
+          {topFive.map((record, index) => {
+            const percentage =
+              highestGross > 0
+                ? (record.gross / highestGross) * 100
+                : 0;
+
+            return (
+              <div
+                key={record.id}
+                className="flex min-w-0 flex-col items-center"
+              >
+                <div className="relative flex h-40 w-full items-end justify-center rounded-t-md border-b border-zinc-700 bg-zinc-900/50 px-1">
+  <div
+    className={`relative w-full max-w-14 rounded-t-md ${barColors[index]} transition-all duration-500`}
+    style={{
+      height: `${percentage}%`,
+      minHeight: record.gross > 0 ? "4px" : "0px",
+    }}
+    title={`${record.name}: ${formatCollection(record.gross)}`}
+  >
+    <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[8px] font-bold text-zinc-200 sm:text-[9px]">
+      {formatCollection(record.gross)}
+    </span>
+  </div>
+</div>
+
+                <p className="mt-2 min-h-[30px] w-full break-words text-center text-[8px] font-medium text-zinc-400 sm:text-[10px]">
+                  {record.name}
+                </p>
+
+                <p className="mt-1 text-[8px] font-bold text-zinc-600">
+                  #{index + 1}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <p className="mt-5 border-t border-zinc-800 pt-3 text-[8px] leading-5 text-zinc-600">
+        Ranking is based on individual state collections.
+        Rest of India is excluded from this comparison.
+      </p>
+    </section>
+  );
+}
+
+/* =========================================================
    MAIN DAY TABLE
 ========================================================= */
 
@@ -705,6 +802,10 @@ export default function AdvanceBookingDayTable({
   return (
     <div className="mt-7 w-full">
       {/* SECTION HEADER */}
+
+      {/* TOP 5 STATE-WISE BAR CHART */}
+
+<TopFiveStatesChart records={cumulativeData.states} />
 
       <div className="mb-4">
         <p className="text-[8px] uppercase tracking-[0.18em] text-violet-400">
