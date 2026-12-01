@@ -67,7 +67,7 @@ const teamMembers: {
   {
     name: "Akash Dominic Sebastian",
     designation: "Platform Overview & Finance",
-    image: "https://scontent.fcok2-1.fna.fbcdn.net/v/t39.30808-6/900795686_3624624044363718_2008565970925823172_n.avif?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s1080x1080&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=xg37DWm9rCUQ7kNvwGMqh01&_nc_oc=AdpwE2HCd2XFgW14L1hrV8Sz7dRRwb6ZwrZn6lSwIdu_Hd158V8c_XxSDe_3kq9kp9PHakirJu2zIaPIfYS132Fk&_nc_zt=23&_nc_ht=scontent.fcok2-1.fna&_nc_gid=7piOAvBPEgOP8sJK7dff3g&_nc_ss=7b2a8&oh=00_AQRk3QXIHOfvPA3M6sbYkzAKkg3FUKftJd9ejsxfEHii-Q&oe=6B00D10F", // Paste Akash's profile picture URL here
+    image: "https://scontent.fcok2-1.fna.fbcdn.net/v/t39.30808-1/900795686_3624624044363718_2008565970925823172_n.avif?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s200x200&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=e99d92&_nc_ohc=m9qcL-1LDXoQ7kNvwG2mAjI&_nc_oc=Adphc0msDZStx7uil22axQ1t8Utzkn5ykpiCrEqTj_fdrLC-wjFEaTMuUZolG45cW2oTkwG-oKjDj6RUEXXAN9F7&_nc_zt=24&_nc_ht=scontent.fcok2-1.fna&_nc_gid=3n0N-2jNvbcIadHc0FIZXg&_nc_ss=7b3a8&oh=00_AQR-3TywCIMm_Yre7FwZQtZpQYPzQ-YXhsfG8VpyvkX1pA&oe=6B0B63BF", // Paste Akash's profile picture URL here
   },
   {
     name: "Ashwin Sabu",
@@ -78,7 +78,7 @@ const teamMembers: {
   {
     name: "Tins Saiban",
     designation: "Data Management Assistance",
-    image: "https://scontent.fcok2-1.fna.fbcdn.net/v/t39.30808-1/716170201_2459088451180118_8371955300893870452_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s200x200&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=e99d92&_nc_ohc=UghFSai1QXAQ7kNvwFcFWU-&_nc_oc=AdpzsN0TXmF86VNmQDMq_S-z__szqJW_UTr1y7mcjXwj5hGrdroCY2RuyfMUoF4gmVM_b5xP_v-vd5YaGFQShBgs&_nc_zt=24&_nc_ht=scontent.fcok2-1.fna&_nc_gid=NPlzcBYdyDfP4Ug4fjXydw&_nc_ss=7b2a8&oh=00_AQSX1anbO9WWXoAnlEQ78MQy9Z61nvncUmxFabJkft5DJQ&oe=6B00C183", 
+    image: "https://scontent.fcok2-1.fna.fbcdn.net/v/t39.30808-1/716170201_2459088451180118_8371955300893870452_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s200x200&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=e99d92&_nc_ohc=otbqKs5nMHEQ7kNvwFrsKKp&_nc_oc=Ado8yHbdovbANaB_92gdQEnRSXv5fQIaFH39vyy_HOxDPF5Xe_M81XKLYn_I9gFWUOcJodOkYJzsHuWV8WiJlqIP&_nc_zt=24&_nc_ht=scontent.fcok2-1.fna&_nc_gid=7fCx517r9hTuY588MqwTQA&_nc_ss=7a3a8&oh=00_AQQCTp4i349QWJKWleV0H9BmgalmoiLRuphPYMqOtjfz1A&oe=6B0B4D83", 
   },
   {
     name: "Sijin Saji",
