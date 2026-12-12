@@ -486,6 +486,7 @@ if (exclusiveNewsError) {
           banners={homepageBanners ?? []}
         />
 
+<JmiLiveTrackingBanner />
 
 {/* =====================================================
     JMI MOVIE LIBRARY — VINTAGE RECORD BOOK
@@ -766,7 +767,7 @@ if (exclusiveNewsError) {
 <DailyBoxofficeBanner />
 
 
-        <JmiLiveTrackingBanner />
+        
 
 
         <ActorsRankingsBanner />

@@ -161,9 +161,9 @@ export default function JmiExclusiveNewsBanner({
             </h2>
 
             <p className="mt-3 text-[12px] leading-6 text-zinc-400 sm:text-xs sm:leading-6">
-              Stay informed about the latest developments shaping Indian
+              Stay informed about the latest news and important updates that shaping Indian
               cinema across Malayalam, Tamil, Telugu, Kannada, Hindi and
-              other regional film industries.
+              other regional film languages and their industries.
             </p>
 
           </div>
@@ -182,14 +182,14 @@ export default function JmiExclusiveNewsBanner({
         <div
           className="
             mt-5
-            -mx-5
+            
             overflow-x-auto
-            px-5
+            px-2
             pb-3
-            sm:-mx-6
-            sm:px-6
-            lg:-mx-8
-            lg:px-8
+            
+            sm:px-3
+            
+            lg:px-4
             [scrollbar-width:none]
             [&::-webkit-scrollbar]:hidden
           "

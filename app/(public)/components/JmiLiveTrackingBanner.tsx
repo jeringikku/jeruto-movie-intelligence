@@ -4,160 +4,432 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
-type SiteAsset = {
-  asset_url: string;
-  alt_text: string | null;
+type TickerItem = {
+  id: string;
+  type: "movie" | "booking" | "verdict";
+  title: string;
+  value: string;
+  href?: string;
 };
 
-export default function AdvanceBookingBanner() {
-  const [banner, setBanner] = useState<SiteAsset | null>(null);
+type TickerCache = {
+  movies?: TickerItem[];
+  verdicts?: TickerItem[];
+  bookings?: TickerItem[];
+};
+
+const CACHE_CHECK_INTERVAL = 30 * 60 * 1000;
+
+/* ============================================================
+   ADVANCE BOOKING UPDATES
+   Reads the existing prepared JMI ticker cache.
+============================================================ */
+
+function AdvanceBookingUpdates() {
+  const [updates, setUpdates] = useState<TickerItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function loadBanner() {
-      const { data, error } = await supabase
-        .from("jmi_site_assets")
-        .select("asset_url, alt_text")
-        .eq("asset_key", "advance_booking_home_banner")
-        .eq("is_active", true)
-        .maybeSingle();
+    let isMounted = true;
+    let isFetching = false;
 
-      if (error) {
-        console.error(
-          "Advance booking banner error:",
-          error
-        );
+    async function loadBookingUpdates() {
+      if (isFetching) return;
 
-        setBanner(null);
-      } else {
-        setBanner(data as SiteAsset | null);
+      isFetching = true;
+
+      try {
+        const { data, error } = await supabase
+          .from("jmi_live_ticker_cache")
+          .select("ticker_data")
+          .eq("id", 1)
+          .maybeSingle();
+
+        if (error) {
+          console.error("JMI booking ticker cache error:", error);
+          return;
+        }
+
+        if (!isMounted) return;
+
+        if (!data?.ticker_data) {
+          setUpdates([]);
+          return;
+        }
+
+        const tickerData = data.ticker_data as TickerCache;
+
+        const bookingUpdates = Array.isArray(tickerData.bookings)
+          ? tickerData.bookings.filter(
+              (item) => item.type === "booking"
+            )
+          : [];
+
+        setUpdates(bookingUpdates);
+
+      } catch (error) {
+        console.error("JMI booking ticker loading error:", error);
+      } finally {
+        isFetching = false;
+
+        if (isMounted) {
+          setLoading(false);
+        }
       }
-
-      setLoading(false);
     }
 
-    loadBanner();
+    loadBookingUpdates();
+
+    const interval = window.setInterval(
+      loadBookingUpdates,
+      CACHE_CHECK_INTERVAL
+    );
+
+    return () => {
+      isMounted = false;
+      window.clearInterval(interval);
+    };
   }, []);
 
   return (
+    <div className="mt-5 overflow-hidden rounded-md border border-[#D5DFD0] bg-[#EDF3E8]">
+
+      {/* TICKER HEADER */}
+
+      <div className="flex items-center gap-2 border-b border-[#D5DFD0] px-3 py-2">
+
+        <span className="relative flex h-1.5 w-1.5 shrink-0">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-60" />
+          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-600" />
+        </span>
+
+        <span className="text-[7px] font-bold uppercase tracking-[0.18em] text-[#356344]">
+          Advance Booking Updates
+        </span>
+
+        <span className="ml-auto text-[6px] font-semibold uppercase tracking-wider text-[#82917F]">
+          JMI Live
+        </span>
+
+      </div>
+
+      {/* TICKER CONTENT */}
+
+      <div className="relative flex h-9 items-center overflow-hidden">
+
+        {loading ? (
+
+          <div className="flex items-center gap-2 px-3">
+            <span className="h-1.5 w-24 animate-pulse rounded-full bg-[#C7D7C1]" />
+            <span className="text-[7px] text-[#82917F]">
+              Loading updates...
+            </span>
+          </div>
+
+        ) : updates.length === 0 ? (
+
+          <p className="px-3 text-[7px] text-[#82917F]">
+            No advance booking updates available at the moment.
+          </p>
+
+        ) : (
+
+          <div className="jmi-booking-preview-track flex min-w-max items-center">
+
+            {[...updates, ...updates].map((update, index) => {
+
+              const content = (
+                <span className="flex items-center gap-2 whitespace-nowrap px-3 text-[8px]">
+
+                  <span className="text-[#A2B19B]">/</span>
+
+                  <span className="font-semibold text-[#344C38]">
+                    {update.title}
+                  </span>
+
+                  <span className="text-[#60745F]">
+                    {update.value}
+                  </span>
+
+                </span>
+              );
+
+              return (
+                <div
+                  key={`${update.id}-${index}`}
+                  className="flex items-center"
+                >
+                  {update.href ? (
+                    <Link
+                      href={update.href}
+                      className="transition-opacity hover:opacity-70"
+                    >
+                      {content}
+                    </Link>
+                  ) : (
+                    content
+                  )}
+                </div>
+              );
+            })}
+
+          </div>
+
+        )}
+
+      </div>
+
+      <style jsx>{`
+        .jmi-booking-preview-track {
+          animation: jmiBookingPreviewScroll 45s linear infinite;
+        }
+
+        .jmi-booking-preview-track:hover {
+          animation-play-state: paused;
+        }
+
+        @keyframes jmiBookingPreviewScroll {
+          from {
+            transform: translateX(0);
+          }
+
+          to {
+            transform: translateX(-50%);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .jmi-booking-preview-track {
+            animation: none;
+          }
+        }
+      `}</style>
+
+    </div>
+  );
+}
+
+/* ============================================================
+   JMI LIVE TRACKING BANNER
+============================================================ */
+
+export default function AdvanceBookingBanner() {
+  return (
     <section className="mx-auto mt-14 max-w-6xl px-4 sm:mt-16 sm:px-6">
 
-      {/* =====================================================
-          SECTION LABEL
-      ===================================================== */}
+      {/* SECTION LABEL */}
 
       <div className="mb-5 flex items-center gap-3">
 
-        <span className="h-px w-8 bg-violet-400/60" />
+        <span className="h-px w-8 bg-emerald-500/60" />
 
-        <p className="text-[9px] font-medium uppercase tracking-[0.28em] text-pink-400">
-          🧠 JMI Live Tracking Intelligence
+        <p className="text-[9px] font-medium uppercase tracking-[0.28em] text-emerald-400">
+          📡 JMI Live Tracking Intelligence
         </p>
 
         <span className="h-px flex-1 bg-zinc-900" />
 
       </div>
 
-      <div className="mx-auto max-w-6xl px-5 pb-3 sm:px-6 lg:px-8">
+      {/* DESCRIPTION */}
 
-  <p className="max-w-xl text-[11px] leading-5 text-zinc-500/95">
-    JMI's Exclusive Live Tracking intelligence follows upcoming movies through ongoing theatrical
-    live bookings and pre-sales box office numbers that keep updates real-time.
-  </p>
+      <div className="mx-auto max-w-6xl px-2 pb-4 sm:px-3">
 
-</div>
+        <p className="max-w-2xl text-[11px] leading-5 text-zinc-500">
+          Follow the theatrical journey of Indian movies through JMI's
+          dedicated live tracking platform. Explore advance booking
+          performance, ongoing theatrical trends and available
+          territory-wise tracking information. Discover how movies
+          perform across different markets through regularly updated
+          box-office intelligence.
+        </p>
 
+      </div>
 
-      {/* =====================================================
-          MAIN BANNER
-      ===================================================== */}
+      {/* MAIN TRACKING BANNER */}
 
-      <div className="group relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl">
+      <div className="group relative overflow-hidden rounded-xl border border-[#A9BDA9] bg-[#EAF0E5] shadow-2xl">
 
-        {/* Ambient glow */}
+        {/* SUBTLE BACKGROUND TEXTURE */}
 
-        <div className="pointer-events-none absolute -inset-20 bg-violet-500/[0.035] blur-3xl" />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.10]"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(0deg, transparent, transparent 5px, #536B50 6px)",
+          }}
+        />
 
+        <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-emerald-300/20 blur-3xl" />
 
-        {/* =================================================
-            IMAGE / LOADING / FALLBACK
-        ================================================= */}
+        <div className="relative px-5 py-8 sm:px-10 sm:py-11 lg:px-14">
 
-        {loading ? (
+          {/* MASTHEAD */}
 
-          <div className="relative flex aspect-[16/5] items-center justify-center bg-zinc-950">
+          <div className="flex items-center justify-between border-b-2 border-[#263D2C] pb-3">
 
-            <span className="text-[9px] uppercase tracking-[0.25em] text-zinc-600">
-              Loading JMI
-            </span>
+            <p className="text-[8px] font-bold uppercase tracking-[0.25em] text-[#405C46] sm:text-[10px]">
+              Jeruto Movie Intelligence
+            </p>
 
-          </div>
+            <div className="flex items-center gap-2">
 
-        ) : banner ? (
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-red-600" />
+              </span>
 
-          <img
-            src={banner.asset_url}
-            alt={
-              banner.alt_text ||
-              "JMI Advance Booking Intelligence"
-            }
-            className="
-              relative
-              aspect-[16/5]
-              w-full
-              object-cover
-              transition
-              duration-700
-              group-hover:scale-[1.01]
-            "
-          />
-
-        ) : (
-
-          <div className="relative flex aspect-[16/5] items-center justify-center bg-gradient-to-r from-zinc-950 via-zinc-900 to-black">
-
-            <div className="text-center">
-
-              <p className="text-[9px] uppercase tracking-[0.3em] text-violet-400">
-                Jeruto Movie Intelligence
-              </p>
-
-              <h2 className="mt-3 text-xl font-semibold tracking-tight text-white sm:text-3xl">
-                Live Tracking Intelligence
-              </h2>
-
-              <p className="mt-2 text-[9px] text-zinc-500 sm:text-[10px]">
-                Live day-wise theatrical booking tracking
+              <p className="text-[7px] font-bold uppercase tracking-[0.16em] text-[#405C46] sm:text-[9px]">
+                Live Tracking Portal
               </p>
 
             </div>
 
           </div>
 
-        )}
+          {/* MAIN EDITORIAL CONTENT */}
 
+          <div className="grid items-center gap-8 py-7 sm:py-9 md:grid-cols-[1.25fr_0.75fr]">
 
-        {/* =================================================
-            CINEMATIC OVERLAY
-        ================================================= */}
+            {/* LEFT CONTENT */}
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/60" />
+            <div>
 
+              <p className="text-[8px] font-bold uppercase tracking-[0.28em] text-[#47734C] sm:text-[10px]">
+                Real-time Theatrical Intelligence
+              </p>
 
-        {/* =================================================
-            BOTTOM FADE
-        ================================================= */}
+              <h2 className="mt-3 font-serif text-[30px] font-black leading-[0.95] tracking-[-0.045em] text-[#1D3023] sm:text-6xl lg:text-7xl">
+                Live
+                <br />
+                Tracking
+              </h2>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
+              <div className="mt-5 flex h-1 w-40 overflow-hidden">
+                <span className="w-1/2 bg-[#24613C]" />
+                <span className="w-1/2 bg-[#A8B879]" />
+              </div>
+
+              <p className="mt-5 max-w-lg text-[10px] font-medium leading-5 text-[#526454] sm:text-sm">
+                Advance Booking
+                <span className="px-2">·</span>
+                Theatrical Tracking
+                <span className="px-2">·</span>
+                Territory Performance
+              </p>
+
+            </div>
+
+            {/* RIGHT: TRACKING OVERVIEW */}
+
+            <div className="mx-auto w-full max-w-[310px]">
+
+              <div className="rounded-lg border border-[#9BB39B] bg-[#F8FAF4]/90 p-4 shadow-lg">
+
+                {/* GRAPHIC HEADER */}
+
+                <div className="flex items-center justify-between border-b border-[#D5DFD0] pb-3">
+
+                  <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-[#405C46]">
+                    Tracking Overview
+                  </p>
+
+                  <span className="rounded-full border border-[#A5C5A5] bg-[#E0F0DF] px-2 py-1 text-[7px] font-bold uppercase tracking-wider text-[#28613B]">
+                    LIVE
+                  </span>
+
+                </div>
+
+                {/* TRACKING CATEGORIES */}
+
+                <div className="mt-4 space-y-3">
+
+                  {[
+                    {
+                      name: "Advance Booking",
+                      detail: "Pre-release tracking",
+                      width: "76%",
+                    },
+                    {
+                      name: "Daily Performance",
+                      detail: "Theatrical updates",
+                      width: "58%",
+                    },
+                    {
+                      name: "Territory Tracking",
+                      detail: "Market-wise intelligence",
+                      width: "88%",
+                    },
+                  ].map((item) => (
+
+                    <div key={item.name}>
+
+                      <div className="flex items-center justify-between gap-2">
+
+                        <p className="text-[8px] font-semibold text-[#344C38]">
+                          {item.name}
+                        </p>
+
+                        <span className="text-[7px] text-[#82917F]">
+                          {item.detail}
+                        </span>
+
+                      </div>
+
+                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#DCE5D7]">
+
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#477B4D] to-[#91AE71]"
+                          style={{ width: item.width }}
+                        />
+
+                      </div>
+
+                    </div>
+
+                  ))}
+
+                </div>
+
+                {/* ADVANCE BOOKING LIVE TICKER */}
+
+                <AdvanceBookingUpdates />
+
+                <p className="mt-2 text-center text-[6px] uppercase tracking-[0.16em] text-[#879582]">
+                  Advance Booking Intelligence · JMI
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* BOTTOM EDGE */}
+
+          <div className="border-t-2 border-[#263D2C] pt-2">
+
+            <div className="flex items-center justify-between">
+
+              <p className="text-[7px] font-bold uppercase tracking-[0.18em] text-[#64745D] sm:text-[8px]">
+                Jeruto Movie Intelligence
+              </p>
+
+              <p className="text-[7px] font-bold uppercase tracking-[0.18em] text-[#64745D] sm:text-[8px]">
+                Live Cinema Intelligence
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
 
       </div>
 
+      {/* CTA */}
 
-      {/* =====================================================
-          PREMIUM CTA
-      ===================================================== */}
-
-      <div className="relative z-5 -mt-2 flex justify-center sm:-mt-2">
+      <div className="relative z-10 -mt-3 flex justify-center">
 
         <Link
           href="/preview/advance-booking"
@@ -165,29 +437,30 @@ export default function AdvanceBookingBanner() {
             group
             relative
             inline-flex
-            h-9
-            min-w-[40px]
+            h-11
             items-center
             justify-center
             gap-3
             overflow-hidden
-            rounded-xl
+            rounded-lg
             border
-            border-violet-300/40
-            bg-pink-500
+            border-[#A9D1A8]
+            bg-gradient-to-r
+            from-[#27613D]
+            to-[#19442D]
             px-7
-            text-[10px]
-            font-semibold
+            text-[9px]
+            font-bold
             uppercase
-            tracking-[0.14em]
+            tracking-[0.15em]
             text-white
             shadow-xl
-            shadow-violet-950/30
+            shadow-black/30
             transition-all
             duration-300
-            hover:bg-violet-300
+            hover:from-[#347A4D]
+            hover:to-[#245B39]
             hover:shadow-2xl
-            hover:shadow-violet-900/40
             sm:h-14
             sm:min-w-[280px]
             sm:px-9
@@ -195,62 +468,17 @@ export default function AdvanceBookingBanner() {
           "
         >
 
-          {/* Button glow */}
-
-          <span
-            className="
-              pointer-events-none
-              absolute
-              inset-0
-              bg-gradient-to-r
-              from-white/10
-              via-transparent
-              to-white/10
-              opacity-0
-              transition-opacity
-              duration-300
-              group-hover:opacity-100
-            "
-          />
-
-
-          {/* Live indicator */}
-
           <span className="relative flex h-2 w-2">
 
-            <span
-              className="
-                absolute
-                inline-flex
-                h-full
-                w-full
-                animate-ping
-                rounded-full
-                bg-red-600
-                opacity-90
-              "
-            />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-80" />
 
-            <span
-              className="
-                relative
-                inline-flex
-                h-1
-                w-2
-                rounded-full
-                bg-green-500
-              "
-            />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
 
           </span>
 
+          Explore All Live Tracking Movies
 
-          <span className="relative text-[9px]">
-            Explore Live Tracking
-          </span>
-
-
-          <span className="relative text-base transition-transform duration-300 group-hover:translate-x-1">
+          <span className="text-base transition-transform duration-300 group-hover:translate-x-1">
             →
           </span>
 
@@ -258,20 +486,17 @@ export default function AdvanceBookingBanner() {
 
       </div>
 
-
-      {/* =====================================================
-          SUPPORTING LINE
-      ===================================================== */}
+      {/* SUPPORTING LINE */}
 
       <div className="mt-5 flex items-center justify-center gap-3">
 
-        <span className="h-px w-8 bg-zinc-900" />
+        <span className="h-px w-8 bg-zinc-800" />
 
-        <p className="text-center text-[8px] uppercase tracking-[0.2em] text-zinc-400 sm:text-[9px]">
-          Track advance sales · Follow daily performance · Explore live data
+        <p className="text-center text-[7px] uppercase tracking-[0.15em] text-zinc-500 sm:text-[9px] sm:tracking-[0.2em]">
+          Advance Sales · Daily Performance · Territory-wise Tracking
         </p>
 
-        <span className="h-px w-8 bg-zinc-900" />
+        <span className="h-px w-8 bg-zinc-800" />
 
       </div>
 
