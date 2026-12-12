@@ -2,7 +2,7 @@ import Link from "next/link";
 import PublicHeader from "../components/PublicHeader";
 import HomepageBannerStrip from "../components/HomepageBannerStrip";
 import MovieSearch from "../components/MovieSearch";
-import TicketBookingBanner from "../components/TicketBookingBanner";
+
 import ComparisonIntelligenceBanner from "../components/ComparisonIntelligenceBanner";
 import JmiLiveTicker from "../components/JmiLiveTicker";
 import JmiLiveTrackingBanner from "../components/JmiLiveTrackingBanner";
@@ -14,7 +14,7 @@ import ActorsRankingsBanner from "../components/ActorsRankingsBanner";
 import { useJmiRainState } from "@/app/(public)/components/useJmiRainState";
 import JmiMovieLibraryWeather from "../components/JmiMovieLibraryWeather";
 import JmiHomepageLibraryBook from "../components/JmiHomepageLibraryBook";
-import SocialSpaceBanner from "../components/SocialSpaceBanner";
+
 import JmiFunZoneTransition from "../components/JmiFunZoneTransition";
 import ExclusiveNewsCarousel from "../components/ExclusiveNewsCarousel";
 import JmiBetaWelcome from "../components/JmiBetaWelcome";
