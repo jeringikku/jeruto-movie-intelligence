@@ -123,7 +123,7 @@ export default function MovieSearch({
     >
       <form
         onSubmit={handleSubmit}
-        className="flex h-10 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950"
+        className="flex h-10 overflow-hidden rounded-lg border border-green-700 bg-zinc-950"
       >
         <div className="flex min-w-0 flex-1 items-center px-3">
 

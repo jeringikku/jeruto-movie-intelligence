@@ -123,18 +123,12 @@ export default function PublicHeader() {
   label: "JMI Fun Zone",
   href: "/preview/fun-zone/home",
 },
-    {
-      label: "Book Tickets With JMI",
-      href: "/preview/book-tickets",
-    },
+    
      {
     label: "JMI Exclusive News",
     href: "/preview/news",
   },
-  {
-    label: "JMI Social",
-    href: "/preview/social-space",
-  },
+  
   ];
 
   /* =========================================================
@@ -240,7 +234,7 @@ export default function PublicHeader() {
             onClick={() =>
               setMenuOpen((open) => !open)
             }
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-400 transition hover:border-violet-400/30 hover:text-violet-300 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-green-400 bg-zinc-950 text-zinc-400 transition hover:border-violet-400/30 hover:text-violet-300 md:hidden"
           >
             {menuOpen ? (
               /* CLOSE ICON */
@@ -264,8 +258,8 @@ export default function PublicHeader() {
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
+                stroke="green"
+                strokeWidth="2"
                 className="h-4 w-4"
               >
                 <path
@@ -289,7 +283,7 @@ export default function PublicHeader() {
             <div>
               <p className="font-serif text-lg font-medium text-zinc-300">
                 Jeruto{" "}
-                <span className="text-yellow-400">
+                <span className="text-green-400">
                   Movie Intelligence 🍿
                 </span>
               </p>

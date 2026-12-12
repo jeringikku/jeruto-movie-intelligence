@@ -248,7 +248,7 @@ if (exclusiveNewsError) {
         <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
 
         <span className="text-[6px] font-small uppercase tracking-[0.18em] text-zinc-300">
-          JMI Live Visitors Count
+          JMI Total Visitors Count
         </span>
 
         <span className="text-[7px] font-semibold text-violet-400">
@@ -364,6 +364,11 @@ if (exclusiveNewsError) {
 
         </section>
 
+        <JmiExclusiveNewsBanner
+          articles={exclusiveNews ?? []}
+        />
+
+
         {/* =====================================================
             AVENGERS DOOMSDAY COUNTDOWN SPECIAL
         ===================================================== */}
@@ -372,13 +377,7 @@ if (exclusiveNewsError) {
 
 
 
-        {/* =====================================================
-            JMI HOMEPAGE BANNERS
-        ===================================================== */}
-
-        <HomepageBannerStrip
-          banners={homepageBanners ?? []}
-        />
+        
 
         
 
@@ -478,6 +477,14 @@ if (exclusiveNewsError) {
 
 
 <JmiRain /> 
+
+{/* =====================================================
+            JMI HOMEPAGE BANNERS
+        ===================================================== */}
+
+        <HomepageBannerStrip
+          banners={homepageBanners ?? []}
+        />
 
 
 {/* =====================================================
@@ -759,19 +766,16 @@ if (exclusiveNewsError) {
 <DailyBoxofficeBanner />
 
 
-        <TicketBookingBanner />
+        <JmiLiveTrackingBanner />
 
 
         <ActorsRankingsBanner />
 
   
 
-        <JmiLiveTrackingBanner />
+       
 
-         <JmiExclusiveNewsBanner
-          articles={exclusiveNews ?? []}
-        />
-
+         
        {/* =====================================================
 WHAT JMI PROVIDES — COMPLETE JMI ECOSYSTEM
 ===================================================== */}
@@ -912,7 +916,7 @@ WHAT JMI PROVIDES — COMPLETE JMI ECOSYSTEM
   </div>
 </section>
 
-        <SocialSpaceBanner />
+        
 
         {/* =====================================================
             EXPLORE JMI
@@ -1013,93 +1017,7 @@ WHAT JMI PROVIDES — COMPLETE JMI ECOSYSTEM
 
 <JmiFunZoneBanner />
 
-        {/* =====================================================
-    RECENT MOVIES
-===================================================== */}
-
-        <section className="border-b border-zinc-900">
-
-          <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16 lg:px-8">
-
-            {/* Heading */}
-
-            <div className="mb-7 flex items-end justify-between gap-4">
-
-              <div>
-
-                <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-red-400/80">
-                  Latest in JMI
-                </p>
-
-                <h2 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-zinc-100 sm:text-xl">
-                  Recent movies
-                </h2>
-
-                <p className="mt-2 max-w-xl text-[11px] leading-5 text-zinc-400">
-                  Recently added films and the latest cinema data entering
-                  the JMI intelligence network.
-                </p>
-
-              </div>
-
-              <Link
-                href="/preview/movies"
-                className="
-          hidden
-          text-[9px]
-          font-medium
-          text-violet-400
-          transition
-          hover:text-violet-300
-          sm:block
-        "
-              >
-                View all →
-              </Link>
-
-            </div>
-
-
-            {/* Movie cards */}
-
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-
-              {recentMovies?.map((movie) => (
-                <RecentMovie
-                  key={movie.id}
-                  title={movie.title}
-                  language={movieLanguageMap.get(movie.id) ?? "—"}
-                  year={
-                    movie.release_year
-                      ? String(movie.release_year)
-                      : "—"
-                  }
-                  href={`/preview/movies/${movie.id}`}
-                />
-              ))}
-            </div>
-
-
-            {/* Mobile link */}
-
-            <Link
-              href="/preview/movies"
-              className="
-        mt-4
-        block
-        text-center
-        text-[9px]
-        font-medium
-        text-violet-400
-        sm:hidden
-      "
-            >
-              View all movies →
-            </Link>
-
-          </div>
-
-        </section>
+        
 
 
 <TechnicianRankingsBanner />
