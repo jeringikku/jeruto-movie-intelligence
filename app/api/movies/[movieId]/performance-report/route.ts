@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
-import { createSupabaseServerClient } from "@/lib/supabase-server";
+
 
 type RouteContext = {
   params: Promise<{ movieId: string }>;
@@ -24,29 +24,7 @@ export async function GET(
       );
     }
 
-    /*
-     * =========================================================
-     * AUTHENTICATION
-     * =========================================================
-     */
-
-    const serverSupabase =
-      await createSupabaseServerClient();
-
-    const {
-      data: { user },
-    } = await serverSupabase.auth.getUser();
-
-    if (!user) {
-      return NextResponse.json(
-        {
-          error: "Authentication required.",
-        },
-        { status: 401 }
-      );
-    }
-
-    
+   
 
     /*
      * =========================================================

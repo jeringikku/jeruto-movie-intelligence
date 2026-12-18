@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PublicHeader from "../../../../components/PublicHeader";
 import { supabase } from "@/lib/supabase";
-import { createSupabaseServerClient } from "@/lib/supabase-server";
 import PerformanceReportClient from "./PerformanceReportClient";
 
 export default async function MoviePerformanceReportPage({
@@ -12,11 +11,11 @@ export default async function MoviePerformanceReportPage({
 }) {
   const { movieId } = await params;
 
-  /*
-   * =========================================================
-   * MOVIE
-   * =========================================================
-   */
+  const numericMovieId = Number(movieId);
+
+  if (!Number.isInteger(numericMovieId)) {
+    notFound();
+  }
 
   const { data: movie, error } = await supabase
     .from("movies")
@@ -27,7 +26,7 @@ export default async function MoviePerformanceReportPage({
       release_year,
       poster_url
     `)
-    .eq("id", movieId)
+    .eq("id", numericMovieId)
     .eq("is_active", true)
     .single();
 
@@ -40,48 +39,6 @@ export default async function MoviePerformanceReportPage({
     notFound();
   }
 
-  /*
-   * =========================================================
-   * PREMIUM ENTITLEMENT
-   * =========================================================
-   *
-   * The landing page itself remains accessible.
-   *
-   * Only the actual report generation capability is
-   * controlled by the subscription entitlement.
-   */
-
-  const serverSupabase =
-    await createSupabaseServerClient();
-
-  const {
-    data: { user },
-  } = await serverSupabase.auth.getUser();
-
-  let allowed = false;
-
-  if (user) {
-    const { data, error: entitlementError } =
-      await serverSupabase.rpc(
-        "jmi_user_has_feature",
-        {
-          requested_feature_slug:
-            "movie_summary_report",
-        }
-      );
-
-    if (entitlementError) {
-      console.error(
-        "JMI Movie Performance Report entitlement check failed:",
-        entitlementError
-      );
-
-      allowed = false;
-    } else {
-      allowed = data === true;
-    }
-  }
-
   return (
     <div className="min-h-screen bg-black text-zinc-100">
 
@@ -89,12 +46,9 @@ export default async function MoviePerformanceReportPage({
 
       <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
 
-        {/* =====================================================
-            BACK
-        ===================================================== */}
+        {/* BACK */}
 
         <div className="mb-8">
-
           <Link
             href={`/preview/movies/${movie.id}`}
             className="inline-flex items-center gap-2 text-[9px] text-violet-400 transition hover:text-zinc-300"
@@ -102,17 +56,14 @@ export default async function MoviePerformanceReportPage({
             <span>←</span>
             <span>Back to Movie</span>
           </Link>
-
         </div>
 
-        {/* =====================================================
-            PAGE HEADER
-        ===================================================== */}
+        {/* PAGE HEADER */}
 
         <section className="border-b border-zinc-900 pb-8">
 
           <p className="text-[8px] font-semibold uppercase tracking-[0.24em] text-violet-400">
-            JMI Premium Intelligence
+            JMI Movie Intelligence
           </p>
 
           <h1 className="mt-2 text-xl font-medium tracking-[-0.03em] text-zinc-100 sm:text-2xl">
@@ -120,16 +71,14 @@ export default async function MoviePerformanceReportPage({
           </h1>
 
           <p className="mt-2 max-w-xl text-[9px] leading-5 text-zinc-500">
-            Generate a JMI performance analysis report
-            based on the movie's tracked theatrical,
+            Explore and download a JMI performance analysis
+            report based on the movie's tracked theatrical,
             business and market data.
           </p>
 
         </section>
 
-        {/* =====================================================
-            REPORT LANDING
-        ===================================================== */}
+        {/* PUBLIC REPORT */}
 
         <section className="flex min-h-[55vh] items-center justify-center py-10">
 
@@ -142,17 +91,13 @@ export default async function MoviePerformanceReportPage({
             }
             releaseYear={movie.release_year}
             posterUrl={movie.poster_url}
-            allowed={allowed}
-            authenticated={Boolean(user)}
           />
 
         </section>
 
       </main>
 
-      {/* =====================================================
-          FOOTER
-      ===================================================== */}
+      {/* FOOTER */}
 
       <footer className="mt-4 border-t border-zinc-900 pt-5 pb-8">
 

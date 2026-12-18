@@ -859,190 +859,6 @@ const certification = Array.isArray(certificationItem)
           </div>
         </section>
 
-        
-
-        {/* =====================================================
-            INTELLIGENCE LAYERS
-        ===================================================== */}
-
-        <section className="border-b border-zinc-900">
-
-          <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-14 lg:px-8">
-
-            <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-violet-400">
-              Movie Intelligence
-            </p>
-
-            <h2 className="mt-2 text-lg font-medium tracking-[-0.02em] text-zinc-100">
-              Explore this movie.
-            </h2>
-
-            <p className="mt-2 max-w-2xl text-[10px] leading-5 text-zinc-400">
-              JMI connects this movie with its box office,
-              people, companies, markets and wider industry context.
-            </p>
-
-            <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-
-             <AdvancedStatsButton
-  icon="💰"
-  title="Box Office"
-  description="Theatrical performance and collections."
-  available={true}
-  href="#box-office"
-/>
-
-<AdvancedStatsButton
-  icon="👥"
-  title="Cast & Crew"
-  description="Actors, directors and film contributors."
-  available={true}
-  href={`/preview/movies/${movie.id}/cast-crew`}
-/>
-
-             <AdvancedStatsButton
-  icon="🏢"
-  title="Companies"
-  description="Production and associated companies."
-  available={true}
-  href={`/preview/movies/${movie.id}/companies`}
-/>
-
-              <AdvancedStatsButton
-  icon="📈"
-  title="Markets"
-  description="State, city and regional performance"
-  available={true}
-  href={`/preview/movies/${movie.id}/markets`}
-/>
-
-             <AdvancedStatsButton
-  icon="☎️"
-  title="Advance Booking"
-  description="Pre-release advance sales intelligence"
-  available={true}
-  href={`/preview/movies/${movie.id}/advance-booking`}
-/>
-
-             <AdvancedStatsButton
-  icon="💼"
-  title="Movie Business"
-  description="Budget, rights and recovery intelligence"
-  available={true}
-  href={`/preview/movies/${movie.id}/business`}
-/>
-
-              
-
-     <AdvancedStatsButton
-  icon="▤"
-  title="Releases"
-  description="elease and theatrical information"
-  available={true}
-  href={`/preview/movies/${movie.id}/releases`}
-/>
-
-              <AdvancedStatsButton
-  icon="📕"
-  title="Records"
-  description="Notable records and achievements"
-  available={true}
-  href={`/preview/movies/${movie.id}/records`}
-/>
-
-            </div>
-
-            
-
-          </div>
-
-          
-
-        </section>
-
-        {/* =================================================
-    JMI PREMIUM PERFORMANCE REPORT
-================================================= */}
-
-<div className="mx-auto mt-5 w-full max-w-6xl px-0">
-
-  <Link
-    href={`/preview/movies/${movie.id}/performance-report`}
-    className="group relative block w-full overflow-hidden rounded-xl border border-violet-400/20 bg-gradient-to-r from-violet-500/[0.06] via-zinc-950 to-yellow-500/[0.03] transition-all duration-300 hover:border-violet-400/40 hover:shadow-[0_0_25px_rgba(139,92,246,0.08)]"
-  >
-
-    {/* Premium glow */}
-
-    <div className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-violet-500/[0.06] blur-3xl transition-all duration-500 group-hover:bg-violet-500/[0.10]" />
-
-    <div className="pointer-events-none absolute -bottom-12 -left-8 h-20 w-20 rounded-full bg-yellow-500/[0.03] blur-3xl" />
-
-    <div className="relative flex items-center justify-between gap-3 px-3 py-3 sm:px-4 sm:py-3.5">
-
-      {/* Left content */}
-
-      <div className="flex min-w-0 items-center gap-3">
-
-        {/* Icon */}
-
-        <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-violet-400/20 bg-violet-500/[0.08]">
-
-          <span className="text-base">📄</span>
-
-        </div>
-
-        {/* Text */}
-
-        <div className="min-w-0">
-
-          <div className="flex flex-wrap items-center gap-2">
-
-            <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-violet-400">
-              JMI Premium
-            </p>
-
-            <span className="rounded-full border border-yellow-500/20 bg-yellow-500/[0.05] px-1.5 py-0.5 text-[7px] font-medium uppercase tracking-[0.1em] text-yellow-500">
-              Exclusive
-            </span>
-
-          </div>
-
-          <h3 className="mt-1 text-xs font-semibold tracking-[-0.01em] text-green-500 sm:text-sm">
-            JMI Movie Performance Report
-          </h3>
-
-          <p className="mt-1 text-[9px] leading-4 text-zinc-400 sm:text-[10px]">
-            AI-powered analysis of box office, markets, business and theatrical performance.
-          </p>
-
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[7px] uppercase tracking-[0.12em] text-pink-400 sm:gap-x-3">
-
-            <span>AI Analysis</span>
-            <span>•</span>
-            <span>Trade Data</span>
-            <span>•</span>
-            <span>Box Office</span>
-            <span>•</span>
-            <span>PDF Report</span>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      {/* Compact navigation arrow */}
-
-      <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-violet-400/20 bg-violet-500/[0.06] text-sm text-violet-400 transition-transform duration-300 group-hover:translate-x-1">
-        →
-      </span>
-
-    </div>
-
-  </Link>
-
-</div>
-
         {/* =====================================================
             BOX OFFICE INTELLIGENCE
         ===================================================== */}
@@ -1055,7 +871,7 @@ const certification = Array.isArray(certificationItem)
 
              <section
   id="box-office"
-  className="mt-8 scroll-mt-20"
+  className="mt-0 scroll-mt-20"
 ></section> 
 
 
@@ -1231,6 +1047,180 @@ const certification = Array.isArray(certificationItem)
 
 </div>
 
+
+        
+
+        {/* =====================================================
+            INTELLIGENCE LAYERS
+        ===================================================== */}
+
+        <section className="border-b border-zinc-900">
+
+          <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-14 lg:px-8">
+
+            <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-violet-400">
+              Movie Intelligence
+            </p>
+
+            <h2 className="mt-2 text-lg font-medium tracking-[-0.02em] text-zinc-100">
+              Explore this movie.
+            </h2>
+
+            <p className="mt-2 max-w-2xl text-[10px] leading-5 text-zinc-400">
+              JMI connects this movie with its box office,
+              people, companies, markets and wider industry context.
+            </p>
+
+            <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+
+             
+
+<AdvancedStatsButton
+  icon="👥"
+  title="Cast & Crew"
+  description="Actors, directors and film contributors."
+  available={true}
+  href={`/preview/movies/${movie.id}/cast-crew`}
+/>
+
+             <AdvancedStatsButton
+  icon="🏢"
+  title="Companies"
+  description="Production and associated companies."
+  available={true}
+  href={`/preview/movies/${movie.id}/companies`}
+/>
+
+              <AdvancedStatsButton
+  icon="📈"
+  title="Markets"
+  description="State, city and regional performance"
+  available={true}
+  href={`/preview/movies/${movie.id}/markets`}
+/>
+
+             <AdvancedStatsButton
+  icon="☎️"
+  title="Live Tracking"
+  description="Tracked through online Ticket Sales"
+  available={true}
+  href={`/preview/movies/${movie.id}/advance-booking`}
+/>
+
+             <AdvancedStatsButton
+  icon="💼"
+  title="Movie Business"
+  description="Budget, rights and recovery intelligence"
+  available={true}
+  href={`/preview/movies/${movie.id}/business`}
+/>
+
+              
+
+     
+
+              <AdvancedStatsButton
+  icon="📕"
+  title="Records"
+  description="Notable records and achievements"
+  available={true}
+  href={`/preview/movies/${movie.id}/records`}
+/>
+
+            </div>
+
+            
+
+          </div>
+
+          
+
+        </section>
+
+        {/* =================================================
+    JMI PREMIUM PERFORMANCE REPORT
+================================================= */}
+
+<div className="mx-auto mt-5 w-full max-w-6xl px-0">
+
+  <Link
+    href={`/preview/movies/${movie.id}/performance-report`}
+    className="group relative block w-full overflow-hidden rounded-xl border border-violet-400/20 bg-gradient-to-r from-violet-500/[0.06] via-zinc-950 to-yellow-500/[0.03] transition-all duration-300 hover:border-violet-400/40 hover:shadow-[0_0_25px_rgba(139,92,246,0.08)]"
+  >
+
+    {/* Premium glow */}
+
+    <div className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-violet-500/[0.06] blur-3xl transition-all duration-500 group-hover:bg-violet-500/[0.10]" />
+
+    <div className="pointer-events-none absolute -bottom-12 -left-8 h-20 w-20 rounded-full bg-yellow-500/[0.03] blur-3xl" />
+
+    <div className="relative flex items-center justify-between gap-3 px-3 py-3 sm:px-4 sm:py-3.5">
+
+      {/* Left content */}
+
+      <div className="flex min-w-0 items-center gap-3">
+
+        {/* Icon */}
+
+        <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-violet-400/20 bg-violet-500/[0.08]">
+
+          <span className="text-base">📄</span>
+
+        </div>
+
+        {/* Text */}
+
+        <div className="min-w-0">
+
+          <div className="flex flex-wrap items-center gap-2">
+
+            <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-violet-400">
+              JMI Premium
+            </p>
+
+            <span className="rounded-full border border-yellow-500/20 bg-yellow-500/[0.05] px-1.5 py-0.5 text-[7px] font-medium uppercase tracking-[0.1em] text-yellow-500">
+              Exclusive
+            </span>
+
+          </div>
+
+          <h3 className="mt-1 text-xs font-semibold tracking-[-0.01em] text-green-500 sm:text-sm">
+            JMI Movie Performance Report
+          </h3>
+
+          <p className="mt-1 text-[9px] leading-4 text-zinc-400 sm:text-[10px]">
+            AI-powered analysis of box office, markets, business and theatrical performance.
+          </p>
+
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[7px] uppercase tracking-[0.12em] text-pink-400 sm:gap-x-3">
+
+            <span>AI Analysis</span>
+            <span>•</span>
+            <span>Trade Data</span>
+            <span>•</span>
+            <span>Box Office</span>
+            <span>•</span>
+            <span>PDF Report</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* Compact navigation arrow */}
+
+      <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-violet-400/20 bg-violet-500/[0.06] text-sm text-violet-400 transition-transform duration-300 group-hover:translate-x-1">
+        →
+      </span>
+
+    </div>
+
+  </Link>
+
+</div>
+
+        
             {/* =================================================
                 ADVANCED BOX OFFICE INTELLIGENCE
             ================================================= */}
@@ -1392,69 +1382,7 @@ const certification = Array.isArray(certificationItem)
 
             </div>
 
-            {/* =================================================
-                DAILY PERFORMANCE
-            ================================================= */}
-
-            <div className="mt-8">
-
-              <div className="mb-4">
-
-                <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-pink-500">
-                  Daily Performance
-                </p>
-
-                <p className="mt-1 text-[9px] text-zinc-400">
-                  JMI daily theatrical collection record.
-                </p>
-
-              </div>
-
-              {dailyBoxOffice && dailyBoxOffice.length > 0 ? (
-
-                <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
-
-                  {dailyBoxOffice.map((day, index) => (
-
-                    <div
-                      key={`${day.day_number}-${index}`}
-                      className="flex items-center justify-between border-b border-zinc-900 px-4 py-3 last:border-b-0"
-                    >
-
-                      <div>
-
-                        <p className="text-[9px] font-medium text-zinc-300">
-                          Day {day.day_number}
-                        </p>
-
-                      </div>
-
-                      <p className="text-[10px] font-medium text-violet-400">
-                        {formatCrores(
-                          Number(day.gross_jmi || 0)
-                        )}
-                      </p>
-
-                    </div>
-
-                  ))}
-
-                </div>
-
-              ) : (
-
-                <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950 px-5 py-7 text-center">
-
-                  <p className="text-[9px] text-zinc-600">
-                    Daily box office data is not available yet.
-                  </p>
-
-                </div>
-
-              )}
-
-            </div>
-
+           
           </div>
 
         </section>
